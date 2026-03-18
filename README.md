@@ -1,66 +1,60 @@
-Morse Code Generator (Verilog)
-Overview
+# Morse Code Generator (Verilog)
 
-This project implements a Morse Code Generator using Verilog HDL. The system converts input characters into Morse code signals and generates a timed digital waveform based on standard Morse timing rules.
+## Overview
+This project implements a Morse Code Generator in Verilog HDL.  
+It converts encoded input characters into Morse code and generates a timed digital output waveform based on standard Morse timing rules.
 
-Architecture
+## Architecture
+The design is organized into the following modules:
 
-The design consists of the following main modules:
+- **morse_decoder**  
+  Converts the input character code into a Morse bit pattern, code length, and spacing information.
 
-morse_decoder: Converts input character codes into Morse bit patterns and corresponding lengths
+- **fsm_controller**  
+  Controls symbol transmission and spacing using a finite state machine.
 
-fsm_controller: Controls the transmission process using a finite state machine
+- **half_second_pulse**  
+  Generates the base timing pulse for Morse code signaling.
 
-half_second_pulse: Generates the base timing unit for Morse signaling
+- **half_second_pulse_counter**  
+  Counts Morse timing units for dot, dash, and spacing control.
 
-half_second_pulse_counter: Counts time units for symbol and spacing control
+- **morse_output**  
+  Drives the Morse output waveform and busy indicator.
 
-morse_output: Produces the output waveform and busy signal
+## Timing Specification
 
-Timing Specification
-Element	Duration
-Dot	1 unit
-Dash	3 units
-Gap between symbols	1 unit
-Gap between letters	3 units
-Gap between words	7 units
-Interface
-Inputs
+| Element | Duration |
+|--------|----------|
+| Dot | 1 unit |
+| Dash | 3 units |
+| Gap between symbols | 1 unit |
+| Gap between letters | 3 units |
+| Gap between words | 7 units |
 
-clk: System clock
+## Interface
 
-rst_n: Active-low reset
+### Inputs
+- `clk` : system clock
+- `rst_n` : active-low reset
+- `letter_code_i` : encoded input character
+- `start_i` : transmission start signal
+- `letter_space_i` : letter spacing indicator
+- `word_space_i` : word spacing indicator
 
-letter_code_i: Encoded input character
+### Outputs
+- `morse_o` : Morse code output waveform
+- `busy_o` : transmission busy flag
 
-start_i: Start signal
+## Design Notes
+- `start_i` is converted into a one-cycle pulse for reliable FSM triggering.
+- The FSM controls symbol generation, inter-symbol gaps, and spacing between letters or words.
 
-letter_space_i: Letter spacing indicator
+## Usage
+1. Apply a valid value to `letter_code_i`.
+2. Assert `start_i` to begin transmission.
+3. Observe the Morse waveform on `morse_o`.
+4. Wait until `busy_o` returns low before sending the next character.
 
-word_space_i: Word spacing indicator
-
-Outputs
-
-morse_o: Morse code output signal
-
-busy_o: Indicates ongoing transmission
-
-Key Design Notes
-
-The start_i signal is converted into a one-cycle pulse for reliable FSM triggering
-
-The FSM manages symbol generation, spacing, and overall transmission flow
-
-Usage
-
-Provide a valid letter_code_i
-
-Assert start_i for one cycle
-
-Monitor morse_o for output waveform
-
-Wait until busy_o is low before sending the next character
-
-Author
-
+## Author
 Nguyen Hoang Quan
